@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuevo Hogar · Familia González Bueno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --card: #ffffff;
+      --ink: #2c2623;
+      --muted: #6e635c;
+      --accent-soft: #f3e8ff;
+      --border: #ebe3dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #fff9fc 0%, var(--bg) 60%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 26px;
+      box-shadow: 0 18px 45px rgba(44, 38, 35, 0.06);
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 48px 44px; }
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #6b21a8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff9fc;
+      color: #581c87;
+      border: 1px solid #e9d5ff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .music-btn:hover {
+      background: #f3e8ff;
+    }
+
+    .music-btn:active {
+      transform: scale(0.98);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.32rem, 3vw, 1.62rem);
+      line-height: 1.55;
+      color: #362e2a;
+      margin-bottom: 22px;
+    }
+
+    .sign {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-left: 3px solid #d8b4fe;
+      padding-left: 14px;
+      margin-bottom: 32px;
+    }
+
+    .gallery-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 560px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .photo-box {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #f2ece6;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-box:hover img {
+      transform: scale(1.04);
+    }
+
+    .qr-panel {
+      background: #fcfaf8;
+      border: 1px dashed #d6c7bc;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .qr-panel p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    #qrcode {
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 99;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top-bar">
+        <div class="badge">🌸 Nuevo Hogar · Con Mucho Amor</div>
+        <button type="button" class="music-btn" id="musicToggle" aria-pressed="false">
+          <span id="musicIcon">🎵</span>
+          <span id="musicLabel">Escuchar música suave</span>
+        </button>
+      </div>
+
+      <h1>Bienvenidos a su nuevo hogar</h1>
+
+      <p class="message">
+        Que Dios bendiga este nuevo hogar y sea el centro de cada día, siendo escenario de sus mejores risas, abrazos y recuerdos inolvidables. Estamos felices de verlos cumplir este sueño juntos.
+      </p>
+
+      <p class="sign">
+        Con todo nuestro cariño, de <strong>Diego, Ale y Samu</strong> para la <strong>familia González Bueno</strong>.
+      </p>
+
+      <div class="gallery-title">Nuestros recuerdos juntos (toca una foto para ampliar)</div>
+      <div class="gallery">
+        <div class="photo-box" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="foto-1.jpg" alt="Recuerdo familiar 1" />
+        </div>
+        <div class="photo-box" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="foto-2.jpg" alt="Recuerdo familiar 2" />
+        </div>
+        <div class="photo-box" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="foto-3.jpg" alt="Recuerdo familiar 3" />
+        </div>
+      </div>
+
+      <div class="qr-panel">
+        <div id="qrcode"></div>
+        <p>
+          Cuando publiques este archivo en un enlace web (por ejemplo en GitHub Pages o Netlify), el código QR apuntará automáticamente a la URL donde esté alojada la tarjeta.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Vista ampliada" />
+  </div>
+
+  <!-- Opcional: si prefieres un archivo MP3 propio en tu carpeta, descomenta estas líneas y comenta el bloque de Web Audio:
+  <audio id="bgMusic" src="musica-suave.mp3" loop></audio>
+  -->
+
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: window.location.href,
+      width: 118,
+      height: 118
+    });
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    // Melodía ambiental suave con acordes cálidos (Do mayor / La menor / Fa mayor / Sol mayor)
+    const chords = [
+      [261.63, 329.63, 392.00], // C4, E4, G4
+      [220.00, 261.63, 329.63], // A3, C4, E4
+      [174.61, 220.00, 261.63], // F3, A3, C4
+      [196.00, 246.94, 293.66]  // G3, B3, D4
+    ];
+
+    let audioCtx = null;
+    let masterGain = null;
+    let chordTimer = null;
+    let chordIndex = 0;
+    let isPlaying = false;
+
+    function playChord(freqs) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.035, now + 0.9);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+
+        osc.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 4.0);
+      });
+    }
+
+    const btn = document.getElementById("musicToggle");
+    const icon = document.getElementById("musicIcon");
+    const label = document.getElementById("musicLabel");
+
+    btn.addEventListener("click", () => {
+      if (!isPlaying) {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.7, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        btn.setAttribute("aria-pressed", "true");
+        icon.textContent = "⏸️";
+        label.textContent = "Pausar música suave";
+
+        playChord(chords[chordIndex]);
+        chordTimer = setInterval(() => {
+          chordIndex = (chordIndex + 1) % chords.length;
+          playChord(chords[chordIndex]);
+        }, 3600);
+      } else {
+        isPlaying = false;
+        btn.setAttribute("aria-pressed", "false");
+        icon.textContent = "🎵";
+        label.textContent = "Escuchar música suave";
+        clearInterval(chordTimer);
+        if (audioCtx && audioCtx.state === "running") {
+          audioCtx.suspend();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
