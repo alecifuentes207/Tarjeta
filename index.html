@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #faf7f4;
@@ -28,6 +27,7 @@
       padding: 28px 16px 56px;
       display: flex;
       justify-content: center;
+      align-items: center;
     }
 
     .wrap {
@@ -132,7 +132,6 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      margin-bottom: 34px;
     }
 
     @media (min-width: 560px) {
@@ -161,30 +160,6 @@
 
     .photo-box:hover img {
       transform: scale(1.04);
-    }
-
-    .qr-panel {
-      background: #fcfaf8;
-      border: 1px dashed #d6c7bc;
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-
-    .qr-panel p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      max-width: 440px;
-    }
-
-    #qrcode {
-      background: #fff;
-      padding: 10px;
-      border-radius: 12px;
     }
 
     .lightbox {
@@ -241,13 +216,6 @@
           <img src="foto-3.jpeg" alt="Recuerdo familiar 3" />
         </div>
       </div>
-
-      <div class="qr-panel">
-        <div id="qrcode"></div>
-        <p>
-          Cuando publiques este archivo en un enlace web (por ejemplo en GitHub Pages o Netlify), el código QR apuntará automáticamente a la URL donde esté alojada la tarjeta.
-        </p>
-      </div>
     </section>
   </main>
 
@@ -255,17 +223,7 @@
     <img id="lightbox-img" src="" alt="Vista ampliada" />
   </div>
 
-  <!-- Opcional: si prefieres un archivo MP3 propio en tu carpeta, descomenta estas líneas y comenta el bloque de Web Audio:
-  <audio id="bgMusic" src="musica-suave.mp3" loop></audio>
-  -->
-
   <script>
-    new QRCode(document.getElementById("qrcode"), {
-      text: window.location.href,
-      width: 118,
-      height: 118
-    });
-
     function openLightbox(src) {
       document.getElementById("lightbox-img").src = src;
       document.getElementById("lightbox").classList.add("open");
@@ -275,12 +233,11 @@
       document.getElementById("lightbox").classList.remove("open");
     }
 
-    // Melodía ambiental suave con acordes cálidos (Do mayor / La menor / Fa mayor / Sol mayor)
     const chords = [
-      [261.63, 329.63, 392.00], // C4, E4, G4
-      [220.00, 261.63, 329.63], // A3, C4, E4
-      [174.61, 220.00, 261.63], // F3, A3, C4
-      [196.00, 246.94, 293.66]  // G3, B3, D4
+      [261.63, 329.63, 392.00],
+      [220.00, 261.63, 329.63],
+      [174.61, 220.00, 261.63],
+      [196.00, 246.94, 293.66]
     ];
 
     let audioCtx = null;
